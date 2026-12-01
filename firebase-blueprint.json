@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile and preferences for VocabMaster AI",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "dailyStudyGoalMinutes": { "type": "number" },
+        "dailyWordGoal": { "type": "number" },
+        "defaultAccent": { "type": "string", "enum": ["en-US", "en-GB"] },
+        "speechRate": { "type": "number" },
+        "showIpaOnFlashcardFront": { "type": "boolean" },
+        "autoPlayFlashcardAudio": { "type": "boolean" },
+        "showKhmerHints": { "type": "boolean" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "theme", "dailyStudyGoalMinutes", "dailyWordGoal", "defaultAccent", "speechRate", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Private vocabulary lesson owned by a learner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "difficultyLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "isStarter": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "description", "category", "difficultyLevel", "createdAt", "updatedAt", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Private vocabulary entry with Khmer translation, pronunciation, examples, and SRS state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "word": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senseLabel": { "type": "string", "maxLength": 120 },
+        "partOfSpeech": { "type": "string", "maxLength": 60 },
+        "ipa": { "type": "object" },
+        "syllables": { "type": "array" },
+        "stress": { "type": "number" },
+        "simpleEnglishDefinition": { "type": "string", "maxLength": 1000 },
+        "khmerMeaning": { "type": "string", "maxLength": 1000 },
+        "exampleSentences": { "type": "array" },
+        "synonyms": { "type": "array" },
+        "antonyms": { "type": "array" },
+        "wordFamily": { "type": "array" },
+        "commonCollocations": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "imageDescription": { "type": "string", "maxLength": 500 },
+        "difficultyLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "commonMistakes": { "type": "array" },
+        "lessonIds": { "type": "array" },
+        "bookmarked": { "type": "boolean" },
+        "isDifficult": { "type": "boolean" },
+        "isStarter": { "type": "boolean" },
+        "srs": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "word", "partOfSpeech", "simpleEnglishDefinition", "khmerMeaning", "difficultyLevel", "category", "bookmarked", "isDifficult", "srs", "createdAt", "updatedAt", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "TypingSession": {
+      "title": "TypingSession",
+      "description": "Saved repeated vocabulary typing practice session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["copy", "memory", "listening", "image"] },
+        "targetPerWord": { "type": "number" },
+        "wordProgress": { "type": "array" },
+        "currentWordIndex": { "type": "number" },
+        "totalCorrect": { "type": "number" },
+        "totalIncorrect": { "type": "number" },
+        "elapsedSeconds": { "type": "number" },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["active", "paused", "completed"] },
+        "settings": { "type": "object" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "mode", "targetPerWord", "wordProgress", "currentWordIndex", "totalCorrect", "totalIncorrect", "elapsedSeconds", "startedAt", "updatedAt", "status", "settings", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "WritingSubmission": {
+      "title": "WritingSubmission",
+      "description": "User sentence writing attempt, AI feedback, and rewrite history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vocabId": { "type": "string", "maxLength": 128 },
+        "targetWord": { "type": "string", "maxLength": 120 },
+        "originalSentence": { "type": "string", "maxLength": 1000 },
+        "feedback": { "type": "object" },
+        "rewrites": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "vocabId", "targetWord", "originalSentence", "feedback", "rewrites", "createdAt", "updatedAt", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Recorded learning mistake for the Mistake Notebook",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["typing", "listening", "quiz", "writing", "grammar"] },
+        "vocabId": { "type": "string", "maxLength": 128 },
+        "relatedWord": { "type": "string", "maxLength": 120 },
+        "originalMistake": { "type": "string", "maxLength": 1000 },
+        "correctAnswer": { "type": "string", "maxLength": 1000 },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "repeatCount": { "type": "number" },
+        "lastMistakeAt": { "type": "string", "maxLength": 64 },
+        "resolved": { "type": "boolean" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "source", "relatedWord", "originalMistake", "correctAnswer", "explanation", "repeatCount", "lastMistakeAt", "resolved", "serverCreatedAt", "serverUpdatedAt"]
+    },
+    "StudyActivity": {
+      "title": "StudyActivity",
+      "description": "Real study activity log used for streak and analytics charts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16 },
+        "type": { "type": "string", "enum": ["flashcard", "typing", "listening", "quiz", "writing", "review"] },
+        "durationSeconds": { "type": "number" },
+        "itemsPracticed": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "type", "durationSeconds", "itemsPracticed", "correctCount", "incorrectCount", "details", "createdAt", "serverCreatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences"
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "User's private vocabulary lessons"
+    },
+    "/users/{userId}/vocabulary/{vocabId}": {
+      "schema": { "$ref": "#/entities/VocabularyItem" },
+      "description": "User's private vocabulary entries and SRS metadata"
+    },
+    "/users/{userId}/typingSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TypingSession" },
+      "description": "User's repeated typing practice sessions"
+    },
+    "/users/{userId}/writingSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/WritingSubmission" },
+      "description": "User's AI sentence writing submissions and rewrites"
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "User's Mistake Notebook entries"
+    },
+    "/users/{userId}/studyActivity/{activityId}": {
+      "schema": { "$ref": "#/entities/StudyActivity" },
+      "description": "User's real study session logs for analytics"
+    }
+  }
+}

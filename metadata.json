@@ -1,0 +1,10 @@
+{
+  "name": "Remix VocabMaster AI",
+  "description": "AI-powered English vocabulary learning platform for Cambodian students with Khmer explanations, visual flashcards, repeated typing drills, spaced repetition, and an AI writing and conversation tutor.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
