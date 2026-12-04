@@ -28,3 +28,30 @@ Check Vercel function logs for runtime errors and Google AI Studio for Gemini us
 - Long AI requests may exceed the function's configured 60-second duration.
 - If a real Gemini key was previously placed in .env.example, rotate it in Google AI Studio.
   The committed example contains placeholders only.
+
+## Admin and shared learner library
+
+1. Sign in to the learner site with your Google account. Copy your Firebase Auth
+   UID from Firebase Console → Authentication → Users.
+2. Set `VOCABMASTER_ADMIN_UID` to that UID in the server's environment. This
+   initial administrator can assign Editor and Admin roles from the Users tab.
+3. Configure Firebase Admin credentials for the project in
+   `firebase-applet-config.json`. Locally, use Application Default Credentials
+   or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account file stored
+   outside the repository. On Vercel, set `FIREBASE_ADMIN_CREDENTIALS` to the
+   service account JSON as a server-side environment variable. The service
+   account needs Firestore read/write and Firebase Authentication user lookup
+   and list permissions. Never commit credentials or place them in a
+   `VITE_` variable.
+4. Restart the local server or redeploy on Vercel. Open `/admin` and sign in
+   with the bootstrap account. Create a word, save a draft, submit it, and
+   publish it. Assemble a lesson from published words, then publish the lesson.
+5. As a learner, open the published sections in Lessons or Vocabulary and
+   save an item to your study library. Copies saved by learners keep their
+   individual progress and remain available after the shared entry is
+   unpublished. Published lessons include the word versions captured when
+   the lesson was published. Publish a new lesson revision to update those words.
+
+Admin data is accessed through the Express API. The Firestore rules' default
+deny prevents browser clients from accessing catalog, role, and audit
+collections directly. The public catalog endpoint serves only published copies.

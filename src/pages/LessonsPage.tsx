@@ -1,3 +1,4 @@
+import { PublishedLibrary } from '../admin/PublishedLibrary';
 import { useRef, useState } from 'react';
 import {
   BookOpen,
@@ -210,6 +211,8 @@ export function LessonsPage() {
           </button>
         </div>
       </div>
+
+      <PublishedLibrary kind="lesson" />
 
       {lessons.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { createAdminRouter } from './admin.routes.ts';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,6 +74,7 @@ const apiUsageStats = {
   quizRequests: 0,
   readingRequests: 0,
   fallbackModelCalls: 0,
+  aiErrors: 0,
 };
 
 function getCached<T>(cache: Map<string, { data: unknown; expiresAt: number }>, key: string): T | null {
@@ -463,6 +465,13 @@ const ReadingStoryResponseSchema = z.object({
 export async function createApp() {
   const app = express();
   app.use(express.json({ limit: '4mb' }));
+  app.use('/api/catalog', createAdminRouter());
+  app.use('/api/ai', (_req, res, next) => {
+    res.once('finish', () => {
+      if (res.statusCode === 429 || res.statusCode >= 500) apiUsageStats.aiErrors += 1;
+    });
+    next();
+  });
 
   // Serve safely uploaded vocabulary images
   app.get('/api/uploads/:filename', (req, res) => {

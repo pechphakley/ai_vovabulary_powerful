@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useState } from 'react';
 import { Languages, Menu, Moon, Sun } from 'lucide-react';
 import { AppDataProvider, useAppData } from './context/AppDataContext';
@@ -19,6 +20,8 @@ import { MistakesPage } from './pages/MistakesPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { getNavLabel } from './utils/i18n';
+
+const AdminPage = lazy(() => import('./admin/AdminPage').then(({ AdminPage }) => ({ default: AdminPage })));
 
 function AppShell() {
   const { page, settings, updateSettings, uiLanguage, setUiLanguage } = useAppData();
@@ -127,6 +130,9 @@ function AppShell() {
 }
 
 export default function App() {
+  if (/^\/admin\/?$/.test(window.location.pathname)) {
+    return <ErrorBoundary><Suspense fallback={<p>Loading admin workspace…</p>}><AdminPage /></Suspense></ErrorBoundary>;
+  }
   return (
     <ErrorBoundary>
       <AppDataProvider>
